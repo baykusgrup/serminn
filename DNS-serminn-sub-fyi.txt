@@ -1,0 +1,24 @@
+serminn.sub.fyi — Cloudflare DNS Kayıtları
+============================================
+
+sub.fyi zone'u Cloudflare Nameserver'larda (burt/beth.ns.cloudflare.com).
+Cloudflare DNS'te sub.fyi zone'una aşağıdaki 2 kaydı ekle:
+
+1) TXT — Alan adı doğrulama (hash'li TXT)
+   Type: TXT
+   Name: _vercel
+   Content: vc-domain-verify=serminn.sub.fyi,e902aaebc867bd0889eb
+   TTL: Auto
+
+2) CNAME — Yayın adresi
+   Type: CNAME
+   Name: serminn
+   Target: cname.vercel-dns.com
+   Proxy status: Proxied (DNS kaydı Cloudflare'de görününce Vercel doğrulama sonrası çalışır)
+   TTL: Auto
+
+Doğrulama sonrası site: https://serminn.sub.fyi
+(Vercel projesi: serminn-site, projectId prj_RB31J7j7h43A76414LtUGg55NGsj)
+
+Not: Diğer sitelerde de (alkebula, cnsorganizasyon, elhac vb.) aynı kalıp kullanılıyor:
+_vercel TXT + subdomain CNAME → cname.vercel-dns.com
